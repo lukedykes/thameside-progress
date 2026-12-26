@@ -2,8 +2,8 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-26 11:57",
- "headline": "The whole game is at GitHub now, and the line to London is ready to be built by sessions in the cloud: one step is yours, below (12:05, 26 December). Building on this Mac is still stopped until you type \"resume\". The version of 01:44 is there to drive.",
+ "updated": "2026-12-26 11:59",
+ "headline": "The whole game is at GitHub now, and the line to London is ready to be built by sessions in the cloud: one step is yours, below (11:57, 26 December). Building on this Mac is still stopped until you type \"resume\". The version of 01:44 is there to drive.",
  "signal": "danger",
  "signal_text": "At red: nothing is being built. Start a cloud session (below), or type \"resume\".",
  "phase": 1,
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The track is laid on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. Nothing stands beside it yet. Ready to be built in the cloud since 12:05 on 26 December: the brief, the sources and the way back are at GitHub"
+   "note": "The track is laid on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. Nothing stands beside it yet. Ready to be built in the cloud since 11:57 on 26 December: the brief, the sources and the way back are at GitHub"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -324,7 +324,7 @@ window.__STATE = {
   ]
  },
  "waiting_on_you": [
-  "To build the line to London in the cloud, two things only you can do. First: open github.com/apps/claude/installations/new and let Claude into the repository thameside (only that one). Second: at claude.ai/code choose thameside and the branch phase-1, open the environment's settings and set Network access to Full, then send these words: Read docs/build/CLOUD.md and carry on. Nobody has run this project there yet, so the first session proves its set-up before it builds (written 12:05).",
+  "To build the line to London in the cloud, two things only you can do. First: open github.com/apps/claude/installations/new and let Claude into the repository thameside (only that one). Second: at claude.ai/code choose thameside and the branch phase-1, open the environment's settings and set Network access to Full, then send these words: Read docs/build/CLOUD.md and carry on. Nobody has run this project there yet, so the first session proves its set-up before it builds (written 11:57).",
   "To bring work back from the cloud, or send the Mac's there, say \"sync\" to Claude Code on this Mac.",
   "What did you mean by \"the signals should be 2 red (one green)\"? Where three stand side by side, at Leigh-on-Sea, Southend Central and Shoeburyness, one already shows green and the other two red (looked at 23:35). If you meant something else, say where you were.",
   "Room for London: built in the cloud it needs no room here at first, but the finished scenery has to fit on this Mac before you can drive it, perhaps 2 to 4 GB. The Mac has 8.9 GB free (11:50 on 26 December). An external drive, or some clearing out of your own, would still help.",
@@ -341,7 +341,7 @@ window.__STATE = {
   ]
  ],
  "found": [
-  "The line to London can now be built without this Mac (12:05 on 26 December). There is a brief for sessions in the cloud, the open sources they need hang at GitHub (2.3 GB, open licences only: laser survey, maps, scanned materials), and one command, sync, carries work back and forth. A cloud session has no graphics card and the rented one stays unconnected, so whatever is built there is drawn and judged here before you drive it.",
+  "The line to London can now be built without this Mac (11:57 on 26 December). There is a brief for sessions in the cloud, the open sources they need hang at GitHub (2.3 GB, open licences only: laser survey, maps, scanned materials), and one command, sync, carries work back and forth. A cloud session has no graphics card and the rented one stays unconnected, so whatever is built there is drawn and judged here before you drive it.",
   "This page can be read from anywhere, at lukedykes.github.io/thameside-progress (11:52 on 26 December). It is a public copy without the lines about money and sign-ins, in a public place that holds nothing else, and it follows every change within a couple of minutes, from the Mac and from the cloud.",
   "The whole game is at GitHub, in a private place (11:45 on 26 December): every script and note, and 63,859 models, textures, tiles, sounds and check pictures. The first try would have needed an hour and a half, because 54,000 tiny tile files went up one at a time; filed as ordinary files, all of it took under three minutes.",
   "The track to London is laid (01:31): 42 km from the buffers at Fenchurch Street to Pitsea, on the laser survey, where it joins the first stretch exactly. 128 tracks, 33 of them for our trains; the rest are the District, Docklands, Tilbury and depot tracks you see beside you. Eight stations with 21 platforms, 105 mileposts, 194 signals (133 placed by rule). Four of the six distances between stations are 24 to 69 m off the printed ones, which are not measured from the middle of a platform.",
