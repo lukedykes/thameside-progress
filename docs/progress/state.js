@@ -2,10 +2,10 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-26 16:00",
- "headline": "In the cloud: the machine there is ready for the line to London (16:00, 26 December). A trial of the first 2 km out of Fenchurch Street has been built, which is not in the game. The program that lays the track has to be mended in three places before it can do the whole line. Nothing is being built until you say so. The version of 01:44 is there to drive on the Mac.",
- "signal": "danger",
- "signal_text": "At red: nothing is being built. Two things you can start, one or both: the line to London (answer in the cloud session, at claude.ai/code), and the first stretch (type \"resume\" to Claude Code on the Mac).",
+ "updated": "2026-12-26 16:41",
+ "headline": "In the cloud: the line to London has begun (you said yes at 16:38 on 26 December). First the program that lays the track is being mended, so that it knows our tracks from the District line's and from the Docklands railway's. Then it lays rails and sleepers from Fenchurch Street to Pitsea. The version of 01:44 is there to drive on the Mac.",
+ "signal": "proceed",
+ "signal_text": "Working in the cloud on the line to London. Nothing is waiting for you there. The first stretch still waits for the word \"resume\", typed to Claude Code on the Mac.",
  "phase": 1,
  "phases": [
   {
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 26 December (16:00): 2 km of rails, wires and signals were built as a trial, which is not in the game. Three things have to be mended before the rails can be laid on it: they stand under What we found"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 26 December (16:00): 2 km of rails, wires and signals were built as a trial, which is not in the game. Three things are being mended now, before the rails are laid on it: they stand under What we found"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -324,7 +324,6 @@ window.__STATE = {
   ]
  },
  "waiting_on_you": [
-  "The line to London: shall the cloud go on? You have said yes to the line itself. New is that the program that lays the track has to be mended in three places first. Then it would lay the rails from Fenchurch Street to Pitsea, shape the ground beside them, and put up wires, signals and fences. Answer in the cloud session, at claude.ai/code (asked at 16:00 on 26 December). After a \"sync\" the Mac can make pictures of it for you. You can drive it once the two halves of the line are joined, which is a later step.",
   "When you start another cloud session and it asks for a branch, choose phase-1: that is the newest copy of the project. The one called main is an old copy; the first session began there and had to move.",
   "To bring work back from the cloud, or send the Mac's there, say \"sync\" to Claude Code on this Mac.",
   "What did you mean by \"the signals should be 2 red (one green)\"? Where three stand side by side, at Leigh-on-Sea, Southend Central and Shoeburyness, one already shows green and the other two red (looked at 23:35). If you meant something else, say where you were.",
