@@ -2,8 +2,8 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-26 16:41",
- "headline": "In the cloud: the line to London has begun (you said yes at 16:38 on 26 December). First the program that lays the track is being mended, so that it knows our tracks from the District line's and from the Docklands railway's. Then it lays rails and sleepers from Fenchurch Street to Pitsea. The version of 01:44 is there to drive on the Mac.",
+ "updated": "2026-12-26 19:49",
+ "headline": "In the cloud: rails and sleepers now lie all the way from Fenchurch Street to Pitsea as a trial (19:22 on 26 December). They are laid once more, for real, as soon as the District line's tracks beside ours stand at their exact distance and height. Side by side with that, the overhead wires, the brick viaduct with its bridges, and the ground are being built. The version of 01:44 is there to drive on the Mac.",
  "signal": "proceed",
  "signal_text": "Working in the cloud on the line to London. Nothing is waiting for you there. The first stretch still waits for the word \"resume\", typed to Claude Code on the Mac.",
  "phase": 1,
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 26 December (16:00): 2 km of rails, wires and signals were built as a trial, which is not in the game. Three things are being mended now, before the rails are laid on it: they stand under What we found"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 26 December (19:22): rails, stone and sleepers lie the whole way as a trial, which is not in the game yet. Next: laid for real with the District line's tracks at their exact place, then wires, viaduct and ground"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -342,6 +342,7 @@ window.__STATE = {
  ],
  "found": [
   "The cloud's machine is ready for the line to London (16:00 on 26 December). Blender, Godot and the laser survey are in place there in under a minute, and 1,229 of the project's tests pass there. Most of the rest want files that were left aside to keep the downloads small, or that stay on the Mac. It has no graphics card, so nothing built there counts as looked at until the Mac has drawn it.",
+  "Under London's points the sleepers lay askew (found and cured at 19:40 on 26 December). They were laid square to our own line even under tracks that cross it at a slant, by up to 49 degrees where the Docklands railway leaves ours at Limehouse. Now every set of points has them square to its own track, as they are laid on the ground.",
   "Three faults to mend before the rails to London are laid (16:00 on 26 December). The program was written for a line with nobody beside it. It would hang our wires over the District line's tracks for the 20 km that they run beside ours, and over the Docklands railway's: neither has any. Where a neighbour runs higher, as on Barking's flyovers, it would bury our own rails in stone. And at East Ham depot it stops, because more tracks lie side by side there than it was written for. A fourth is mended already: it asked for more memory than the machine has.",
   "The line to London can now be built without this Mac (11:57 on 26 December). There is a brief for sessions in the cloud, the open sources they need hang at GitHub (2.3 GB, open licences only: laser survey, maps, scanned materials), and one command, sync, carries work back and forth. A cloud session has no graphics card and the rented one stays unconnected, so whatever is built there is drawn and judged here before you drive it.",
   "This page can be read from anywhere, at lukedykes.github.io/thameside-progress (11:52 on 26 December). It is a public copy without the lines about money and sign-ins, in a public place that holds nothing else, and it follows every change within a couple of minutes, from the Mac and from the cloud.",
