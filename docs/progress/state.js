@@ -2,7 +2,7 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-26 11:59",
+ "updated": "2026-12-26 12:00",
  "headline": "The whole game is at GitHub now, and the line to London is ready to be built by sessions in the cloud: one step is yours, below (11:57, 26 December). Building on this Mac is still stopped until you type \"resume\". The version of 01:44 is there to drive.",
  "signal": "danger",
  "signal_text": "At red: nothing is being built. Start a cloud session (below), or type \"resume\".",
