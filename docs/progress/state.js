@@ -2,10 +2,10 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-26 12:00",
- "headline": "The whole game is at GitHub now, and the line to London is ready to be built by sessions in the cloud: one step is yours, below (11:57, 26 December). Building on this Mac is still stopped until you type \"resume\". The version of 01:44 is there to drive.",
+ "updated": "2026-12-26 16:00",
+ "headline": "In the cloud: the machine there is ready for the line to London (16:00, 26 December). A trial of the first 2 km out of Fenchurch Street has been built, which is not in the game. The program that lays the track has to be mended in three places before it can do the whole line. Nothing is being built until you say so. The version of 01:44 is there to drive on the Mac.",
  "signal": "danger",
- "signal_text": "At red: nothing is being built. Start a cloud session (below), or type \"resume\".",
+ "signal_text": "At red: nothing is being built. Two things you can start, one or both: the line to London (answer in the cloud session, at claude.ai/code), and the first stretch (type \"resume\" to Claude Code on the Mac).",
  "phase": 1,
  "phases": [
   {
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The track is laid on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. Nothing stands beside it yet. Ready to be built in the cloud since 11:57 on 26 December: the brief, the sources and the way back are at GitHub"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 26 December (16:00): 2 km of rails, wires and signals were built as a trial, which is not in the game. Three things have to be mended before the rails can be laid on it: they stand under What we found"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -324,7 +324,8 @@ window.__STATE = {
   ]
  },
  "waiting_on_you": [
-  "To build the line to London in the cloud, two things only you can do. First: open github.com/apps/claude/installations/new and let Claude into the repository thameside (only that one). Second: at claude.ai/code choose thameside and the branch phase-1, open the environment's settings and set Network access to Full, then send these words: Read docs/build/CLOUD.md and carry on. Nobody has run this project there yet, so the first session proves its set-up before it builds (written 11:57).",
+  "The line to London: shall the cloud go on? You have said yes to the line itself. New is that the program that lays the track has to be mended in three places first. Then it would lay the rails from Fenchurch Street to Pitsea, shape the ground beside them, and put up wires, signals and fences. Answer in the cloud session, at claude.ai/code (asked at 16:00 on 26 December). After a \"sync\" the Mac can make pictures of it for you. You can drive it once the two halves of the line are joined, which is a later step.",
+  "When you start another cloud session and it asks for a branch, choose phase-1: that is the newest copy of the project. The one called main is an old copy; the first session began there and had to move.",
   "To bring work back from the cloud, or send the Mac's there, say \"sync\" to Claude Code on this Mac.",
   "What did you mean by \"the signals should be 2 red (one green)\"? Where three stand side by side, at Leigh-on-Sea, Southend Central and Shoeburyness, one already shows green and the other two red (looked at 23:35). If you meant something else, say where you were.",
   "Room for London: built in the cloud it needs no room here at first, but the finished scenery has to fit on this Mac before you can drive it, perhaps 2 to 4 GB. The Mac has 8.9 GB free (11:50 on 26 December). An external drive, or some clearing out of your own, would still help.",
@@ -341,6 +342,8 @@ window.__STATE = {
   ]
  ],
  "found": [
+  "The cloud's machine is ready for the line to London (16:00 on 26 December). Blender, Godot and the laser survey are in place there in under a minute, and 1,229 of the project's tests pass there. Most of the rest want files that were left aside to keep the downloads small, or that stay on the Mac. It has no graphics card, so nothing built there counts as looked at until the Mac has drawn it.",
+  "Three faults to mend before the rails to London are laid (16:00 on 26 December). The program was written for a line with nobody beside it. It would hang our wires over the District line's tracks for the 20 km that they run beside ours, and over the Docklands railway's: neither has any. Where a neighbour runs higher, as on Barking's flyovers, it would bury our own rails in stone. And at East Ham depot it stops, because more tracks lie side by side there than it was written for. A fourth is mended already: it asked for more memory than the machine has.",
   "The line to London can now be built without this Mac (11:57 on 26 December). There is a brief for sessions in the cloud, the open sources they need hang at GitHub (2.3 GB, open licences only: laser survey, maps, scanned materials), and one command, sync, carries work back and forth. A cloud session has no graphics card and the rented one stays unconnected, so whatever is built there is drawn and judged here before you drive it.",
   "This page can be read from anywhere, at lukedykes.github.io/thameside-progress (11:52 on 26 December). It is a public copy without the lines about money and sign-ins, in a public place that holds nothing else, and it follows every change within a couple of minutes, from the Mac and from the cloud.",
   "The whole game is at GitHub, in a private place (11:45 on 26 December): every script and note, and 63,859 models, textures, tiles, sounds and check pictures. The first try would have needed an hour and a half, because 54,000 tiny tile files went up one at a time; filed as ordinary files, all of it took under three minutes.",
