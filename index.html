@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Thameside progress</title>
+<!--
+  Where the project is, drawn as a line diagram. Open this file from the project folder.
+  It reloads itself every 20 seconds and reads two small files:
+    docs/progress/state.js       what has been done, kept current by Claude Code
+    data/work/progress_live.js   live agent status, written by docs/progress/watch.py (optional)
+  No network, no fonts or images bundled, no operator branding.
+-->
+<style>
+  :root {
+    --paper: #EEF1EC;
+    --panel: #C9D5CA;
+    --panel-edge: #A3B3A7;
+    --ink: #161A1B;
+    --ink-2: #4A5552;
+    --rule: #BCC6BE;
+    --track: #161A1B;
+    --proposed: #66736D;
+    --head: #101314;
+    --head-edge: #101314;
+    --unlit: #3A4143;
+    --red: #DC3C3D;
+    --yellow: #FBB315;
+    --green: #0AAC23;
+    --sans: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0F1517;
+      --panel: #000000;
+      --panel-edge: #2B3639;
+      --ink: #E7EBE6;
+      --ink-2: #A0ABA5;
+      --rule: #2B3538;
+      --track: #E7EBE6;
+      --proposed: #7C8983;
+      --head: #000000;
+      --head-edge: #5A666C;
+      --unlit: #30383B;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; color: var(--ink); font: 17px/1.42 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+  /* Heading */
+  .top { padding-top: 24px; padding-bottom: 20px; }
+  .top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; }
+  h1 { font-size: 42px; line-height: 1; font-weight: 600; letter-spacing: -0.005em; margin: 0; }
+  .status { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; padding-top: 6px; }
+  .status small { display: block; font-weight: 400; font-size: 14.5px; color: var(--ink-2); }
+  .now-line { font-size: 21px; line-height: 1.28; margin: 12px 0 0; max-width: 38em; }
+
+  /* The panel: main line of seven phases */
+  .band { background: var(--panel); border-top: 1px solid var(--panel-edge); border-bottom: 1px solid var(--panel-edge); padding: 16px 0 18px; }
+  .mainline svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .sections { display: grid; grid-template-columns: 16.842% repeat(7, minmax(0, 1fr)); padding: 0 2.5%; margin-top: 8px; }
+  .sections > div { padding-right: 12px; }
+  .sections .n { font-size: 14.5px; color: var(--ink-2); }
+  .sections .name { font-size: clamp(14.5px, 1.36vw, 17px); line-height: 1.18; font-weight: 600; }
+  .sections .st { font-size: 14.5px; color: var(--ink-2); margin-top: 3px; }
+  .sections .ahead .name { font-weight: 400; color: var(--ink-2); }
+  .gate { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; font-size: 16px; }
+  #train { transition: transform 1.8s cubic-bezier(.3, 0, .2, 1); }
+  #built { transition: transform 1.8s cubic-bezier(.3, 0, .2, 1); transform-box: fill-box; transform-origin: left center; }
+  .narrow-phases { display: none; }
+
+  /* The desk: registers and boards */
+  .desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 52px; padding: 28px 0 26px; }
+  h2 { font-size: 21px; line-height: 1.2; font-weight: 600; margin: 0 0 14px; }
+  .col > section + section { margin-top: 36px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 40px; }
+  p { margin: 0 0 10px; }
+  .what, ul.plain li { overflow-wrap: break-word; }
+
+  /* A strip of stops: solid line where the work is done, dashed where it is still proposed */
+  .strip { list-style: none; margin: 0; padding: 0; }
+  .strip li { display: grid; grid-template-columns: 2.9em 20px minmax(0, 1fr); column-gap: 12px; position: relative; padding-bottom: 15px; }
+  .strip li:last-child { padding-bottom: 0; }
+  .strip .at { text-align: right; color: var(--ink-2); font-size: 15.5px; padding-top: 1px; font-variant-numeric: tabular-nums; }
+  .strip .mark { position: relative; }
+  .strip .mark::before { content: ""; position: absolute; left: 50%; top: 0.72em; bottom: calc(-15px - 0.72em); margin-left: -1.5px; border-left: 3px solid var(--track); }
+  .strip li.now .mark::before, .strip li.ahead .mark::before { border-left: 3px dashed var(--proposed); }
+  .strip li:last-child .mark::before { display: none; }
+  .strip .mark::after { content: ""; position: absolute; left: 50%; top: 0.72em; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--track); }
+  .strip li.ahead .mark::after { background: var(--paper); border: 2px solid var(--proposed); }
+  .strip li.now .mark::after { width: 19px; height: 19px; margin: -9.5px 0 0 -9.5px; background: var(--paper); border: 5px solid var(--track); }
+  .strip .what b { font-weight: 600; }
+  .strip li.ahead .what { color: var(--ink-2); }
+  .strip .note { display: block; color: var(--ink-2); font-size: 15px; line-height: 1.3; }
+  .strip li.now .what b { font-weight: 700; }
+  .band .strip li.ahead .mark::after, .band .strip li.now .mark::after { background: var(--panel); }
+
+  /* Lamp board */
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--ink-2); font-size: 14.5px; margin: -4px 0 12px; }
+  .key span { display: inline-flex; align-items: center; gap: 8px; }
+  .board { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; border-top: 1px solid var(--rule); }
+  .board li { break-inside: avoid; display: grid; grid-template-columns: 54px minmax(0, 1fr); column-gap: 13px; align-items: center; padding: 7px 0 6px; border-bottom: 1px solid var(--rule); }
+  .board .what { line-height: 1.2; }
+  .board .state { display: block; color: var(--ink-2); font-size: 14.5px; }
+  svg.head { display: block; flex: none; }
+  .tally { color: var(--ink-2); font-size: 15px; margin: 10px 0 0; }
+
+  ul.plain { margin: 0; padding: 0 0 0 1.05em; }
+  ul.plain li { margin-bottom: 7px; }
+  dl.facts { display: grid; grid-template-columns: minmax(0, 8.6em) minmax(0, 1fr); gap: 6px 14px; margin: 0; }
+  dl.facts dt { color: var(--ink-2); }
+  dl.facts dd { margin: 0; }
+
+  footer { border-top: 1px solid var(--rule); padding: 14px 0 30px; color: var(--ink-2); font-size: 14.5px; }
+  footer p { margin: 0 0 4px; max-width: 78em; }
+
+  @media (max-width: 860px) {
+    .desk { grid-template-columns: minmax(0, 1fr); }
+    .mainline { display: none; }
+    .narrow-phases { display: block; }
+    h1 { font-size: 38px; }
+    .now-line { font-size: 20px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .board { columns: 1; }
+    .pair { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #train, #built { transition: none; }
+  }
+</style>
+<script src="docs/progress/state.js"></script>
+<script src="data/work/progress_live.js"></script>
+</head>
+<body>
+
+<div class="wrap top">
+  <div class="top-row">
+    <h1 id="title">Thameside</h1>
+    <div class="status" id="status"></div>
+  </div>
+  <p class="now-line" id="headline"></p>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <div class="mainline">
+      <div id="line"></div>
+      <div class="sections" id="sections"></div>
+    </div>
+    <ol class="strip narrow-phases" id="narrow"></ol>
+    <p class="gate" id="gate"></p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="desk">
+    <div class="col">
+      <section>
+        <h2 id="steps-title">Steps in this phase</h2>
+        <ol class="strip" id="steps"></ol>
+      </section>
+    </div>
+    <div class="col">
+      <section id="board-section">
+        <h2 id="board-title">Research</h2>
+        <div class="key" id="key"></div>
+        <ul class="board" id="board"></ul>
+        <p class="tally" id="tally"></p>
+      </section>
+      <section class="pair">
+        <div>
+          <h2>Waiting on you</h2>
+          <ul class="plain" id="waiting"></ul>
+        </div>
+        <div>
+          <h2>AWS</h2>
+          <dl class="facts" id="aws"></dl>
+        </div>
+      </section>
+      <section>
+        <h2>Found so far</h2>
+        <ul class="plain" id="found"></ul>
+      </section>
+    </div>
+  </div>
+  <footer id="foot"></footer>
+</div>
+
+<noscript><p class="wrap">This page needs JavaScript to draw the diagram. The same information is in PROGRESS.md.</p></noscript>
+
+<script>setTimeout(function () { location.reload(); }, 20000);</script>   <!-- on its own, so that no mistake elsewhere can stop the reload -->
+<script>
+(function () {
+  "use strict";
+  var S = window.__STATE, L = window.__LIVE || null;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  if (!S || !S.phases || !S.phases.length) {
+    document.body.innerHTML = '<p class="wrap" style="padding-top:40px">The file docs/progress/state.js did not load. ' +
+      'Either it has a mistake in it, or this page was opened from somewhere other than the project folder. ' +
+      'The page tries again every 20 seconds.</p>';
+    return;
+  }
+
+  // ---- live feed -------------------------------------------------------------------------
+  var nowS = Date.now() / 1000;
+  var liveAge = L ? nowS - L.written_epoch : null;
+  var liveFresh = !!L && liveAge < 90;
+  // Agent states for the workflow run this board belongs to (or the newest run if none is named).
+  // board.run may also be a list, oldest first: a run, then the later runs that finish what it could not.
+  var runs = (L && L.runs) || {};
+  var runIds = [].concat((S.board && S.board.run) || (L && L.newest_run) || []).filter(function (id) { return runs[id]; });
+  var haveRun = runIds.length > 0;                 // false if the watcher has not seen any of them
+  var going = runIds.filter(function (id) { return !runs[id].ended; });
+  var runId = (going.length ? going : runIds).slice(-1)[0];  // the latest still going, if any is, says how the work stands
+  var agents = {};
+  runIds.forEach(function (id) {
+    var r = runs[id], own = r.agents || {};
+    // what an earlier run failed to finish is waiting, not failed, while a later run is still going
+    if (!r.ended) Object.keys(agents).forEach(function (k) { if (agents[k] === "failed") delete agents[k]; });
+    Object.keys(own).forEach(function (k) {
+      // an agent still "running" when its run completed never reported
+      agents[k] = own[k] === "running" && r.ended === "completed" ? "failed" : own[k];
+    });
+  });
+  // board.settled: results that were finished and written down although no run recorded them
+  if (haveRun) ((S.board && S.board.settled) || []).forEach(function (k) { agents[k] = "done"; });
+  function clock(epoch) {
+    var d = new Date(epoch * 1000);
+    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+  // "" when the moment is today, otherwise " on 22 Dec": a time with no date reads as today's
+  function otherDay(d) {
+    if (isNaN(d) || d.toDateString() === new Date().toDateString()) return "";
+    return " on " + d.getDate() + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()];
+  }
+
+  // ---- a colour-light signal head, drawn flat: red, yellow, green, yellow -----------------
+  // The lit lens and its position carry the meaning, so it does not depend on colour alone.
+  var LENS = ["var(--red)", "var(--yellow)", "var(--green)", "var(--yellow)"];
+  function head(lit) {
+    var s = '<svg class="head" viewBox="0 0 54 18" width="54" height="18" aria-hidden="true">' +
+      '<rect x="0.5" y="0.5" width="53" height="17" rx="8.5" style="fill:var(--head);stroke:var(--head-edge)"/>';
+    for (var i = 0; i < 4; i++) {
+      s += '<circle cx="' + (9 + i * 12) + '" cy="9" r="4.4" style="fill:' + (lit.indexOf(i) >= 0 ? LENS[i] : "var(--unlit)") + '"/>';
+    }
+    return s + "</svg>";
+  }
+
+  // ---- the lamp board --------------------------------------------------------------------
+  var B = S.board || {};
+  var stages = B.stages || [], items = B.items || [];
+  var first = stages[0], second = stages[1];
+  // The board's words. These fit a board whose first stage is research and whose second is a check
+  // by another agent; state.js can replace any of them with board.words for a different kind of run.
+  var W = { queued: "Queued", first_running: "Being researched", first_failed: "Research failed",
+            between: "Researched, check queued", second_running: "Being checked", second_failed: "Check failed",
+            done: second ? "Checked" : "Done", key_between: "Researched; check queued or under way",
+            count_first: "researched", count_second: "checked" };
+  Object.keys(B.words || {}).forEach(function (k) { if (typeof B.words[k] === "string") W[k] = B.words[k]; });
+  // An item may have stages of its own, first to last, as its third entry; board.stage_words says what each one is doing.
+  function itemState(it) {
+    if (!haveRun) return { key: "unknown", text: "No live status", lit: [] };
+    var own = it[2] || stages, at = -1, bad = -1;
+    own.forEach(function (stage, i) {
+      var a = agents[stage + ":" + it[0]];
+      if (a) at = i;
+      if (a === "failed" && bad < 0) bad = i;
+    });
+    if (bad >= 0) return { key: "failed", text: bad ? W.second_failed : W.first_failed, lit: [0] };
+    if (at < 0) return { key: "queued", text: W.queued, lit: [] };
+    if (agents[own[at] + ":" + it[0]] === "running") {
+      return { key: at ? "second" : "first", text: (B.stage_words || {})[own[at]] || (at ? W.second_running : W.first_running), lit: at ? [1, 3] : [1] };
+    }
+    if (at === own.length - 1) return { key: "done", text: W.done, lit: [2] };
+    return { key: "between", text: W.between, lit: [1, 3] };
+  }
+  var tally = { queued: 0, first: 0, between: 0, second: 0, done: 0, failed: 0, unknown: 0 };
+  var firstDone = 0, secondDone = 0, boardHtml = "";
+  items.forEach(function (it) {
+    var st = itemState(it), own = it[2] || stages;
+    tally[st.key]++;
+    if (agents[own[0] + ":" + it[0]] === "done") firstDone++;
+    if (own.length > 1 && agents[own[own.length - 1] + ":" + it[0]] === "done") secondDone++;
+    boardHtml += "<li>" + head(st.lit) + '<span class="what">' + esc(it[1]) +
+      '<span class="state">' + esc(st.text) + "</span></span></li>";
+  });
+  var nItems = items.length;
+  var boardFraction = nItems && haveRun ? (firstDone + (second ? secondDone : firstDone)) / (2 * nItems) : 0;
+
+  // ---- where the train is ----------------------------------------------------------------
+  var steps = (S.steps || []).filter(Boolean), doneSteps = 0, nowFraction = 0;
+  steps.forEach(function (st) {
+    if (st.state === "done") doneSteps++;
+    if (st.state === "now" && st.live === "board") nowFraction = boardFraction;
+  });
+  var N = S.phases.length;
+  var X0 = 30, XS = 222, X1 = 1170, Y = 92, SEG = (X1 - XS) / N;   // the drawing, in its own units
+  var phase = Math.max(0, Math.min(N, Number(S.phase) || 0));
+  var shownPhase = Math.min(phase, N - 1);                          // there is no phase after the last
+  var within = steps.length ? (doneSteps + nowFraction) / steps.length : 0;
+  // With every step done and the gate not yet passed, the nose stops 1 unit short of the signal
+  // post, which stands 9 units before the end of the section: a train held at a red is not past it.
+  var t = phase >= N ? 1 : (phase + Math.min(within, 1 - 11 / SEG)) / N;   // 0 = first platform, 1 = far buffer stop
+
+  // ---- heading ---------------------------------------------------------------------------
+  $("title").textContent = S.title || "Progress";
+  document.title = (S.title || "Progress") + " progress: phase " + shownPhase;
+  $("headline").textContent = S.headline || "";
+  var sigName = String(S.signal || "").toLowerCase();
+  var sig = { proceed: [2], caution: [1], danger: [0] }[sigName] || [];
+  // "Updated": the watcher's reading of when state.js last changed while the feed is alive;
+  // otherwise whichever is later, that reading or the time typed into state.js.
+  var typed = String(S.updated || ""), typedDate = new Date(typed.replace(" ", "T")), typedAt = typedDate.getTime() / 1000;
+  var seen = (L && L.state_changed_epoch) || 0;
+  var changed = seen && (liveFresh || !(typedAt > seen))
+    ? clock(seen) + otherDay(new Date(seen * 1000))
+    : typed.slice(-5) + otherDay(typedDate);
+  $("status").innerHTML = head(sig) + "<span>" + esc(S.signal_text || "") +
+    "<small>Updated " + esc(changed) + "</small></span>";
+
+  // ---- the main line ---------------------------------------------------------------------
+  var tx = XS + t * (X1 - XS);
+  var working = sigName === "proceed" || sigName === "caution";
+  var svg = '<svg viewBox="0 0 1200 118" role="img" aria-label="' +
+    esc("Phase " + shownPhase + " of " + (N - 1) + ", " + (S.phases[shownPhase].name) + ": " +
+        doneSteps + " of " + steps.length + " steps done") + '">';
+  // the first platform, where the train started
+  svg += '<rect x="' + (X0 + 5) + '" y="' + (Y + 8) + '" width="' + (XS - X0 - 11) + '" height="8" rx="1" style="fill:var(--proposed);opacity:.5"/>';
+  // proposed line, then the built line over it
+  svg += '<line x1="' + X0 + '" y1="' + Y + '" x2="' + X1 + '" y2="' + Y + '" style="stroke:var(--proposed);stroke-width:4;stroke-dasharray:13 9"/>';
+  svg += '<rect id="built" x="' + X0 + '" y="' + (Y - 3.5) + '" width="' + (X1 - X0) + '" height="7" style="fill:var(--track)"/>';
+  // buffer stops at both ends
+  svg += '<rect x="' + (X0 - 5) + '" y="' + (Y - 11) + '" width="5" height="22" style="fill:var(--track)"/>';
+  svg += '<rect x="' + X1 + '" y="' + (Y - 11) + '" width="5" height="22" style="fill:var(--proposed)"/>';
+  // a gate signal at the end of each phase
+  for (var k = 1; k <= N; k++) {
+    var bx = XS + k * SEG, passed = k <= phase, exit = k === phase + 1;
+    var col = passed ? "var(--track)" : "var(--proposed)";
+    var lamp = passed ? "var(--green)" : exit ? "var(--red)" : "var(--unlit)";
+    var word = passed ? "passed" : exit ? "held at danger" : "not yet reached";
+    svg += "<g><title>" + esc("End of phase " + (k - 1) + " (" + word + "). Done when: " + S.phases[k - 1].done_when) + "</title>";
+    if (k < N) svg += '<line x1="' + bx + '" y1="' + (Y + 6) + '" x2="' + bx + '" y2="' + (Y + 13) + '" style="stroke:' + col + ';stroke-width:2"/>';
+    svg += '<line x1="' + (bx - 9) + '" y1="' + (Y - 5) + '" x2="' + (bx - 9) + '" y2="' + (Y - 38) + '" style="stroke:' + col + ';stroke-width:2"/>';
+    svg += '<rect x="' + (bx - 18.5) + '" y="' + (Y - 57) + '" width="19" height="19" rx="5.5" style="fill:var(--head);stroke:var(--head-edge)"/>';
+    svg += '<circle cx="' + (bx - 9) + '" cy="' + (Y - 47.5) + '" r="5.2" style="fill:' + lamp + '"/></g>';
+  }
+  // the train: four cars, front at the origin, drawn in plain ink with no livery
+  var CAR = 42, GAP = 3, cars = "";
+  for (var c = 0; c < 4; c++) {
+    var xr = -c * (CAR + GAP), xl = xr - CAR;
+    cars += c === 0
+      ? '<path d="M' + xl + ',-25 H-11 Q-2,-25 0,-14 V-6 H' + xl + ' Z" style="fill:var(--track)"/>'
+      : '<rect x="' + xl + '" y="-25" width="' + CAR + '" height="19" rx="2.5" style="fill:var(--track)"/>';
+    cars += '<rect x="' + (xl + 4) + '" y="-21" width="' + (c === 0 ? CAR - 16 : CAR - 8) + '" height="4.6" rx="1.2" style="fill:var(--panel);opacity:.9"/>';
+    cars += '<circle cx="' + (xl + 9) + '" cy="-3.7" r="3" style="fill:var(--track)"/><circle cx="' + (xr - 9) + '" cy="-3.7" r="3" style="fill:var(--track)"/>';
+  }
+  cars += '<circle cx="-2.8" cy="-10.5" r="2.2" style="fill:' + (working ? "var(--yellow)" : "var(--unlit)") + '"/>';
+  svg += '<g id="train"><title>The project is here</title>' + cars + "</g></svg>";
+  $("line").innerHTML = svg;
+
+  // place the train; if it has moved since this tab last drew it, let it roll forward
+  var train = $("train"), built = $("built"), span = X1 - X0;
+  function place(x) {
+    train.style.transform = "translate(" + x + "px," + Y + "px)";
+    built.style.transform = "scaleX(" + Math.max(0.0001, (x - X0) / span) + ")";
+  }
+  var prev = NaN;
+  try { prev = parseFloat(sessionStorage.getItem("progress.tx")); } catch (e) {}
+  if (isFinite(prev) && Math.abs(prev - tx) > 0.5) {
+    train.style.transition = built.style.transition = "none";
+    place(prev);
+    void train.getBoundingClientRect();
+    train.style.transition = built.style.transition = "";
+    requestAnimationFrame(function () { place(tx); });
+  } else {
+    train.style.transition = built.style.transition = "none";
+    place(tx);
+    void train.getBoundingClientRect();
+    train.style.transition = built.style.transition = "";
+  }
+  try { sessionStorage.setItem("progress.tx", String(tx)); } catch (e) {}
+
+  // labels under the line, one per phase
+  var secs = '<div class="start"><div class="n">Started</div><div class="st">' + esc(S.started || "") + "</div></div>", narrow = "";
+  S.phases.forEach(function (p, i) {
+    var st = i < phase ? "done" : i === phase ? "now" : "ahead";
+    var line = st === "done" ? "Done" : st === "now" ? doneSteps + " of " + steps.length + " steps" : "";
+    secs += '<div class="' + st + '" title="' + esc("Done when: " + p.done_when) + '"><div class="n">Phase ' + i + '</div>' +
+      '<div class="name">' + esc(p.name) + "</div>" + (line ? '<div class="st">' + esc(line) + "</div>" : "") + "</div>";
+    narrow += '<li class="' + st + '"><span class="at">' + i + '</span><span class="mark"></span><span class="what"><b>' + esc(p.name) + "</b>" +
+      (line ? '<span class="note">' + esc(st === "now" ? "The project is here: " + line : line) + "</span>" : "") + "</span></li>";
+  });
+  $("sections").innerHTML = secs;
+  $("narrow").innerHTML = narrow;
+  $("gate").innerHTML = S.gate ? head([0]) + "<span>" + esc(S.gate) + "</span>" : "";
+
+  // ---- steps in this phase ---------------------------------------------------------------
+  $("steps-title").textContent = "Steps in phase " + shownPhase;
+  var stepsHtml = "";
+  steps.forEach(function (st) {
+    var note = st.note || "";
+    if (st.state === "now" && st.live === "board" && haveRun) {
+      var bits = [firstDone + " of " + nItems + " " + W.count_first];
+      if (second) bits.push(secondDone + " " + W.count_second);
+      if (tally.failed) bits.push(tally.failed + " failed");
+      note = (note ? note + ". " : "") + bits.join(", ") +
+        (liveFresh ? "" : " (as last seen at " + L.written + otherDay(new Date(L.written_epoch * 1000)) + ")");
+    }
+    // a state that is not one of the three known words draws as still to come, never as done
+    stepsHtml += '<li class="' + (st.state === "done" || st.state === "now" ? st.state : "ahead") + '"><span class="at">' + esc(st.at || "") + '</span><span class="mark"></span>' +
+      '<span class="what"><b>' + esc(st.name) + "</b>" + (st.state === "now" ? ' <span class="note" style="display:inline">now</span>' : "") +
+      (note ? '<span class="note">' + esc(note) + "</span>" : "") + "</span></li>";
+  });
+  $("steps").innerHTML = stepsHtml;
+
+  // ---- board, key and tally --------------------------------------------------------------
+  if (!nItems) {
+    $("board-section").style.display = "none";
+  } else {
+    $("board-title").textContent = B.title || "Agents";
+    $("board").innerHTML = boardHtml;
+    var key = "<span>" + head([]) + esc(W.queued) + "</span><span>" + head([1]) + esc(W.first_running) + "</span>" +
+      (second ? "<span>" + head([1, 3]) + esc(W.key_between) + "</span>" : "") +
+      "<span>" + head([2]) + esc(W.done) + "</span>";
+    if (tally.failed) key += "<span>" + head([0]) + "Failed</span>";
+    $("key").innerHTML = key;
+    // One line under the board that says how far the lamps can be trusted right now.
+    var run = haveRun ? runs[runId] : null, line;
+    if (!run) {
+      line = liveFresh
+        ? "The live feed is running but has no record of this board's run, so the lamps are dark."
+        : "Live status is not running, so the lamps are dark. Start it with: .venv/bin/python -I docs/progress/watch.py";
+    } else if (!liveFresh) {
+      line = "The live feed has stopped. The lamps show what was true at " + L.written + otherDay(new Date(L.written_epoch * 1000)) + ".";
+    } else if (run.ended) {
+      line = run.ended === "completed"
+        ? "This run has finished. The lamps show how it ended."
+        : "This run was stopped before it finished (" + run.ended + "). The lamps show where it stopped.";
+    } else if ((tally.first + tally.second) && run.active_epoch && nowS - run.active_epoch > 900) {
+      line = "No agent in this run has written anything since " + clock(run.active_epoch) +
+        otherDay(new Date(run.active_epoch * 1000)) + ". It may have stopped.";
+    } else {
+      line = "Live. Lamps last read at " + L.written + ".";
+    }
+    $("tally").textContent = line;
+  }
+
+  // ---- the plain lists -------------------------------------------------------------------
+  function list(id, items, empty) {
+    $(id).innerHTML = (items && items.length ? items : [empty]).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+  }
+  list("waiting", S.waiting_on_you, "Nothing right now.");
+  list("found", S.found, "Nothing to report yet.");
+  $("aws").innerHTML = (S.aws || []).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
+
+  $("foot").innerHTML =
+    "<p>A solid line is work that has been run and checked. A dashed line is still to come. " +
+    "“Checked” on a research topic means a second agent, told to re-run the probes and to try to refute the findings, has reported back. " +
+    "It does not mean every claim survived: the verdicts are at the end of each note in docs/sources.</p>" +
+    "<p>This page reloads itself every 20 seconds. Its facts are in docs/progress/state.js; the fuller log is PROGRESS.md.</p>";
+
+})();
+</script>
+</body>
+</html>
