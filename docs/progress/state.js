@@ -2,8 +2,8 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-27 03:10",
- "headline": "In the cloud: the line from Fenchurch Street to Pitsea stands in one piece for the first time (02:56 on 27 December): ground, brick viaduct, rails, wires, signals and fences, and London's skyline behind them. Now other agents look for faults and put them right, and the houses, the trees, Pitsea station, Fenchurch Street and the stations of the District line beside us are being finished. At 07:00 everything stops, is tested, saved and sent to GitHub, so that the Mac can fetch it and go on. The version of 01:44 on 26 December is there to drive on the Mac.",
+ "updated": "2026-12-27 04:35",
+ "headline": "In the cloud: the whole line from Fenchurch Street to Pitsea stands (04:20 on 27 December): ground, viaduct, rails, wires, signals, houses, trees, London's skyline, and every station, seven of them in a first plain version. Until about 05:15 helpers make those stations better and put right what others found. Then everything is built once more, tested, saved and sent to GitHub by 07:00, so that the Mac can fetch it and go on. The version of 01:44 on 26 December is there to drive on the Mac.",
  "signal": "proceed",
  "signal_text": "Working in the cloud on the line to London. Nothing is waiting for you there. The first stretch still waits for the word \"resume\", typed to Claude Code on the Mac.",
  "phase": 1,
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 27 December (03:10): ground, viaduct, bridges, rails, wires, signals, fences and the skyline stand the whole way. Not yet seen on a graphics chip. Being finished: houses and streets, trees, Pitsea, Fenchurch Street and the District line's stations beside us. Then the other seven stations"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations and Pitsea. In the cloud, 27 December (04:20): everything beside the line stands the whole way, from the viaduct's bricks to the trees. Fenchurch Street, Pitsea and the thirteen stations of the District line and the Docklands railway beside us are built from their plans and photographs; Limehouse, West Ham, Barking, Upminster, West Horndon, Laindon and Basildon stand in a first version, by measured sizes. Not yet seen on a graphics chip"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -341,6 +341,9 @@ window.__STATE = {
   ]
  ],
  "found": [
+  "All the stations to London stand (04:03 on 27 December). Fenchurch Street has its roof, its slats and its offices above the tracks; Pitsea its four platforms and its new footbridge. The seven between them, from Limehouse to Basildon, were made in one hour from the measurements in our notes: platforms, roofs, bridges and main buildings have their real sizes, but their looks are still plain.",
+  "Houses and streets stand along the whole line to London (03:55 on 27 December): 28,488 buildings from Ordnance Survey's open map, as high and as steep-roofed as the laser saw them, and 6,668 parked cars where the laser saw cars. Which bricks, windows and doors a house has is our guess for all but 40 of them.",
+  "430,728 trees and bushes grow beside the line to London (03:58 on 27 December), each where the laser survey saw one and as high as it was. Which kind it is goes by a rule for each neighbourhood.",
   "London's skyline stands (02:46 on 27 December): the City with the Shard and the Walkie-Talkie, Canary Wharf and Stratford. Place and height of everything that stood in December 2020 come from the laser survey; five towers finished since have their published heights, and the outline of most of them is partly a guess. It is one light piece that is always there, so the towers show long before you reach them.",
   "At Shadwell the East London line lies open in a cutting 14 m deep beside our viaduct. Our program had filled it up to the street; a second agent saw it on the laser survey, and it is open again (02:58 on 27 December).",
   "The overhead wires to London are up (23:16 on 26 December): 1,688 masts, arms and lattice portals over the tracks that have wires, and none over the District's or the Docklands railway's, which have none. Which kind stands where comes from photographs and the laser survey as far as they show it; the rest goes by rule and is marked as assumed.",
