@@ -2,8 +2,8 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-27 15:09",
- "headline": "In the cloud, 15:10 on 27 December: work goes on until 18:00 today. The map you asked for opens with Escape and shows the lines, the stations and every train moving. District and Docklands trains now run beside you, and East Ham's depot stands. Five readers have gone through all the graphics card's pictures of London, and what they found is being put right now: platforms that are too dark under their roofs by day, cuttings that look like draped cloth, and houses beside Fenchurch Street that stood on the wrong sides.",
+ "updated": "2026-12-27 15:50",
+ "headline": "In the cloud, 15:55 on 27 December: work goes on until 18:00 today. The departure boards at the stations are being brought to life: the first one shows the next train, its platform and whether it runs on time, out of the game's own clock, and a late train of yours will show on the boards ahead of you. The map in the escape menu is close to finished. Daylight reaches the platforms under the roofs, the houses beside the line look like houses, and the cuttings are overgrown; the last faults the graphics card showed are being put right.",
  "signal": "proceed",
  "signal_text": "Proceed: helpers are building in the cloud until 18:00. This morning's London can be fetched with the word \"sync\", typed to Claude Code on this Mac; the evening's will be there from about 18:00.",
  "phase": 1,
@@ -342,6 +342,8 @@ window.__STATE = {
   ]
  ],
  "found": [
+  "The first live departure board hangs at Fenchurch Street platform 4 (15:39 on 27 December): \"1st 22:04 Shoebury, Plat 4, On time\", with the clock below, in orange dots as on the real ones. Still to be tried: that the boards ahead tell of your own delay, and that they can be read from the cab.",
+  "The map shows the c2c line, the District, the Docklands railway and the lines by Tilbury over real rivers, parks, towns and streets (15:46 on 27 December). Point at a train to see where it is going and how fast, or at a station for its next trains; from there you can start a drive again. The other c2c trains on it are made up until your own Mac adds the real timetable.",
   "Trains of the District and of the Docklands railway run beside you on the line to London (14:56 on 27 December), made from their published sizes. How many District trains come in an hour is a known figure; the minutes they come at are our own rule, not a real day's. The Docklands trains keep beside us as far as Limehouse.",
   "Five readers have looked at all 340 of the graphics card's pictures of London (14:53 on 27 December). The heaviest faults: under the stations' roofs it is pitch dark at noon; the sides of the cuttings look like draped cloth; the two buildings beside the line out of Fenchurch Street stand on the wrong sides; some wires end in the air. Eleven helpers are putting them right.",
   "London has been drawn by a real graphics card for the first time (14:12 to 14:24 on 27 December): 340 views from the cab, every 250 m both ways, and every station by day and after dark. By day it holds together from the viaduct at Fenchurch Street to Basildon. After dark the platforms at Limehouse, West Ham, West Horndon and Basildon come out pure white from the cab, and at Barking the roof as well; the streets have no lamps yet. Both are being put right.",
