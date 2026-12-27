@@ -2,8 +2,8 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-27 14:27",
- "headline": "In the cloud, 14:30 on 27 December: work goes on until 18:00 today. A real graphics card has drawn London for the first time, every 250 m in both directions, and by day it holds together well. After dark the platforms at five stations glare white from the cab, and by some bridges and walls the ground is rough: both are being put right. Also being built: the map you asked for in the pause menu, the District and Docklands trains beside you, the depots, and London's own sounds.",
+ "updated": "2026-12-27 15:09",
+ "headline": "In the cloud, 15:10 on 27 December: work goes on until 18:00 today. The map you asked for opens with Escape and shows the lines, the stations and every train moving. District and Docklands trains now run beside you, and East Ham's depot stands. Five readers have gone through all the graphics card's pictures of London, and what they found is being put right now: platforms that are too dark under their roofs by day, cuttings that look like draped cloth, and houses beside Fenchurch Street that stood on the wrong sides.",
  "signal": "proceed",
  "signal_text": "Proceed: helpers are building in the cloud until 18:00. This morning's London can be fetched with the word \"sync\", typed to Claude Code on this Mac; the evening's will be there from about 18:00.",
  "phase": 1,
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations and Pitsea. In the cloud, 27 December (06:25): everything stands the whole way, from the viaduct's bricks to the trees, with all nine stations and the thirteen of the District line and the Docklands railway beside us. It travels to the Mac as finished files. Being built this afternoon (14:30): the depots, the District and Docklands trains, London's own sounds. First drawn by a graphics card on 27 December (14:24): good by day; the lamps after dark are being mended"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations and Pitsea. In the cloud, 27 December (06:25): everything stands the whole way, from the viaduct's bricks to the trees, with all nine stations and the thirteen of the District line and the Docklands railway beside us. It travels to the Mac as finished files. The District and Docklands trains run beside you (14:56), the depot at East Ham stands (14:59), and London has sounds of its own beside the line (14:59). First drawn by a graphics card on 27 December (14:24): good by day; the lamps after dark are being mended"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -342,6 +342,8 @@ window.__STATE = {
   ]
  ],
  "found": [
+  "Trains of the District and of the Docklands railway run beside you on the line to London (14:56 on 27 December), made from their published sizes. How many District trains come in an hour is a known figure; the minutes they come at are our own rule, not a real day's. The Docklands trains keep beside us as far as Limehouse.",
+  "Five readers have looked at all 340 of the graphics card's pictures of London (14:53 on 27 December). The heaviest faults: under the stations' roofs it is pitch dark at noon; the sides of the cuttings look like draped cloth; the two buildings beside the line out of Fenchurch Street stand on the wrong sides; some wires end in the air. Eleven helpers are putting them right.",
   "London has been drawn by a real graphics card for the first time (14:12 to 14:24 on 27 December): 340 views from the cab, every 250 m both ways, and every station by day and after dark. By day it holds together from the viaduct at Fenchurch Street to Basildon. After dark the platforms at Limehouse, West Ham, West Horndon and Basildon come out pure white from the cab, and at Barking the roof as well; the streets have no lamps yet. Both are being put right.",
   "You asked for a map in the pause menu, as in GTA, with the lines and every train on them (14:21 on 27 December). Two helpers are building it: one draws the land from Ordnance Survey's open map, the other makes the page that you move about in with the controller.",
   "The game drove itself over the finished line to London, both ways (05:41 on 27 December), with everything beside it in place. From Fenchurch Street to Basildon every stop was within 60 cm of its mark; back up, the worst was 1.2 m, at West Ham. Some 29,000 pieces of scenery came and went on each run, and none was missing. The slowest took 16 thousandths of a second to put in place; it was 56 the evening before.",
