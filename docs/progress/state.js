@@ -2,10 +2,10 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-27 15:50",
- "headline": "In the cloud, 15:55 on 27 December: work goes on until 18:00 today. The departure boards at the stations are being brought to life: the first one shows the next train, its platform and whether it runs on time, out of the game's own clock, and a late train of yours will show on the boards ahead of you. The map in the escape menu is close to finished. Daylight reaches the platforms under the roofs, the houses beside the line look like houses, and the cuttings are overgrown; the last faults the graphics card showed are being put right.",
- "signal": "proceed",
- "signal_text": "Proceed: helpers are building in the cloud until 18:00. This morning's London can be fetched with the word \"sync\", typed to Claude Code on this Mac; the evening's will be there from about 18:00.",
+ "updated": "2026-12-27 16:37",
+ "headline": "The line to London is ready to come over to your Mac (16:40 on 27 December). A real graphics card has drawn it from end to end, all but Pitsea's platforms, and most of what looked wrong has been put right: light under the stations' roofs, cuttings, houses, wires, the track ahead of you. New since this morning: a map behind Escape, live departure boards that tell of your own delay, District and Docklands trains beside you, East Ham's depot, and street lamps by night. Nobody has opened it on a Mac yet.",
+ "signal": "caution",
+ "signal_text": "Waiting for you: type \"sync\" to Claude Code on this Mac, then double-click Drive London.command when it says your copy is ready. The work in the cloud has stopped, as you asked.",
  "phase": 1,
  "phases": [
   {
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations and Pitsea. In the cloud, 27 December (06:25): everything stands the whole way, from the viaduct's bricks to the trees, with all nine stations and the thirteen of the District line and the Docklands railway beside us. It travels to the Mac as finished files. The District and Docklands trains run beside you (14:56), the depot at East Ham stands (14:59), and London has sounds of its own beside the line (14:59). First drawn by a graphics card on 27 December (14:24): good by day; the lamps after dark are being mended"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations and Pitsea. In the cloud, 27 December (06:25): everything stands the whole way, from the viaduct's bricks to the trees, with all nine stations and the thirteen of the District line and the Docklands railway beside us. It travels to the Mac as finished files. The District and Docklands trains run beside you (14:56), the depot at East Ham stands (14:59), and London has sounds of its own beside the line (14:59). A graphics card has drawn it by day and with the lamps lit, and most of what it showed is put right (16:17 on 27 December). Packed for the Mac at 16:08. Next: its first drive there"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -324,7 +324,7 @@ window.__STATE = {
   ]
  },
  "waiting_on_you": [
-  "London is ready to come over: say \"sync\" to Claude Code on this Mac. If it can wait until about 18:00 on 27 December, you get the evening's version, with the lamps mended, trains beside you and the map. It is 1.1 GB, and 5.3 GB have to be free while it comes in (8.9 GB were, at 11:50 on 26 December). When it is done, double-click Drive London.command in the project folder.",
+  "London is ready to come over (16:40 on 27 December): say \"sync\" to Claude Code on this Mac, then let it follow the box at the top of docs/build/RESUME.md. The box also says how London gets its real timetable, which only this Mac holds: until then no other c2c train runs there, and the departure boards know only the trains you can drive yourself.",
   "Four questions about London, whenever you like. Have you a photograph from the driver's seat at Fenchurch Street platform 1? Have you one of Pitsea's footbridge of 2011? Do people use the London ends of the platforms at Upney, Elm Park and Upminster Bridge? And coming from London, just before West Ham, something 5 m wide and 1.1 m high lies between our two tracks: what is it?",
   "When you start another cloud session and it asks for a branch, choose phase-1: that is the newest copy of the project. The one called main is an old copy; the first session began there and had to move.",
   "To bring work back from the cloud, or send the Mac's there, say \"sync\" to Claude Code on this Mac.",
