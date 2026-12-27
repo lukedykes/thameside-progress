@@ -2,8 +2,8 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-26 22:02",
- "headline": "In the cloud: rails, stone and sleepers lie all the way from Fenchurch Street to Pitsea (20:34 on 26 December), with the District line's and the Docklands railway's tracks beside ours. The game has driven itself over all of it, both ways, without a fault (22:01). One fault of ours was found at 21:00: pieces of rail and stone went missing 50 to 100 m ahead of the train. It is cured, and the whole line is laid again tonight with the cure. The brick viaduct, its walls and bridges are ready (21:44). Being built now: the overhead wires, the ground, Pitsea station and the District line's stations beside us. The version of 01:44 is there to drive on the Mac.",
+ "updated": "2026-12-27 00:04",
+ "headline": "In the cloud: the line from Fenchurch Street to Pitsea has its rails, its overhead wires (23:16 on 26 December), its brick viaduct and bridges (21:44) and the ground on both sides (22:50). The game can now draw a picture of it there without a graphics card, slowly: the first ones, from the driver's seat, look right. A second agent is looking for faults in each part; when those are mended, tonight, the whole line is built once more in one piece. Being built meanwhile: signals and fences, London's houses, Pitsea station and the District line's stations beside us. The version of 01:44 is there to drive on the Mac.",
  "signal": "proceed",
  "signal_text": "Working in the cloud on the line to London. Nothing is waiting for you there. The first stretch still waits for the word \"resume\", typed to Claude Code on the Mac.",
  "phase": 1,
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 26 December (22:01): rails, stone and sleepers lie the whole way and the game drives itself over them; they are laid once more tonight, because pieces went missing just ahead of the train. The viaduct and its bridges are ready. Not yet seen on a graphics chip. Now: wires, ground and Pitsea station. Then signals and signs, houses and the other eight stations"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 27 December (00:10): rails, wires, the viaduct with its bridges and the ground lie the whole way, and the game has driven itself over the rails both ways. All of it is built once more tonight, when the faults that second agents find are mended. Not yet seen on a graphics chip. Now: signals and fences, houses, Pitsea station. Then trees and the skyline, and the other eight stations"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -341,6 +341,10 @@ window.__STATE = {
   ]
  ],
  "found": [
+  "The overhead wires to London are up (23:16 on 26 December): 1,688 masts, arms and lattice portals over the tracks that have wires, and none over the District's or the Docklands railway's, which have none. Which kind stands where comes from photographs and the laser survey as far as they show it; the rest goes by rule and is marked as assumed.",
+  "The ground beside the line to London is in (22:50 on 26 December): 42 km of it, from the laser survey, with its streets from Ordnance Survey's open map. Out of Fenchurch Street the street lies 5 to 8 m below the viaduct. No houses stand on it yet; they are being built now.",
+  "The game can draw a picture in the cloud without a graphics card (22:43 on 26 December). It takes 8 to 12 minutes for one, so nobody can drive that way, but it is the game's own picture, with its light, sky and materials. Beside one that a real graphics card drew, of the marsh at Benfleet, everything stands in its place; ours is a little cooler in colour. So faults of look can now be found before the Mac sees the line.",
+  "The District line's two tracks at East Ham had slid up to 1.35 m too near to ours, for 250 m, and every test had passed (found by a second agent on 26 December, mended at 23:17). The program had trusted one laser picture out of four that was sure of a ditch. Now each picture has one vote, and a second program asks the laser again whether every track lies where we put it.",
   "The cloud's machine is ready for the line to London (16:00 on 26 December). Blender, Godot and the laser survey are in place there in under a minute, and 1,229 of the project's tests pass there. Most of the rest want files that were left aside to keep the downloads small, or that stay on the Mac. It has no graphics card, so nothing built there counts as looked at until the Mac has drawn it.",
   "The game drove itself over the whole line to London, both ways (22:01 on 26 December). The 2B20 ran from Fenchurch Street platform 1 to Basildon and an evening train came back up, each with eight stops in 34 minutes. Down, every stop was within 60 cm of its mark; up, the worst was 1.2 m, at West Ham. No faults, and no piece of scenery took longer than 56 thousandths of a second to put in place. That was with rails, stone and sleepers only, and without a picture: nobody has seen it on a graphics chip yet.",
   "Pieces of rail and stone were missing 50 to 100 m ahead of the train on the line to London (found at 21:00 on 26 December, cured at 21:33). Close to you the program shows finely cut pieces, further off rough ones, and the two were cut at different places, so that from nearly everywhere some 50 m were drawn by neither. It was our own fault, it had passed our tests, and there is a test for it now. The line you can already drive never had it. The rails to London are laid again tonight with the cure.",
