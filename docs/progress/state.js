@@ -2,8 +2,8 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-27 00:04",
- "headline": "In the cloud: the line from Fenchurch Street to Pitsea has its rails, its overhead wires (23:16 on 26 December), its brick viaduct and bridges (21:44) and the ground on both sides (22:50). The game can now draw a picture of it there without a graphics card, slowly: the first ones, from the driver's seat, look right. A second agent is looking for faults in each part; when those are mended, tonight, the whole line is built once more in one piece. Being built meanwhile: signals and fences, London's houses, Pitsea station and the District line's stations beside us. The version of 01:44 is there to drive on the Mac.",
+ "updated": "2026-12-27 03:10",
+ "headline": "In the cloud: the line from Fenchurch Street to Pitsea stands in one piece for the first time (02:56 on 27 December): ground, brick viaduct, rails, wires, signals and fences, and London's skyline behind them. Now other agents look for faults and put them right, and the houses, the trees, Pitsea station, Fenchurch Street and the stations of the District line beside us are being finished. At 07:00 everything stops, is tested, saved and sent to GitHub, so that the Mac can fetch it and go on. The version of 01:44 on 26 December is there to drive on the Mac.",
  "signal": "proceed",
  "signal_text": "Working in the cloud on the line to London. Nothing is waiting for you there. The first stretch still waits for the word \"resume\", typed to Claude Code on the Mac.",
  "phase": 1,
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 27 December (00:10): rails, wires, the viaduct with its bridges and the ground lie the whole way, and the game has driven itself over the rails both ways. All of it is built once more tonight, when the faults that second agents find are mended. Not yet seen on a graphics chip. Now: signals and fences, houses, Pitsea station. Then trees and the skyline, and the other eight stations"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations. In the cloud, 27 December (03:10): ground, viaduct, bridges, rails, wires, signals, fences and the skyline stand the whole way. Not yet seen on a graphics chip. Being finished: houses and streets, trees, Pitsea, Fenchurch Street and the District line's stations beside us. Then the other seven stations"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -341,6 +341,8 @@ window.__STATE = {
   ]
  ],
  "found": [
+  "London's skyline stands (02:46 on 27 December): the City with the Shard and the Walkie-Talkie, Canary Wharf and Stratford. Place and height of everything that stood in December 2020 come from the laser survey; five towers finished since have their published heights, and the outline of most of them is partly a guess. It is one light piece that is always there, so the towers show long before you reach them.",
+  "At Shadwell the East London line lies open in a cutting 14 m deep beside our viaduct. Our program had filled it up to the street; a second agent saw it on the laser survey, and it is open again (02:58 on 27 December).",
   "The overhead wires to London are up (23:16 on 26 December): 1,688 masts, arms and lattice portals over the tracks that have wires, and none over the District's or the Docklands railway's, which have none. Which kind stands where comes from photographs and the laser survey as far as they show it; the rest goes by rule and is marked as assumed.",
   "The ground beside the line to London is in (22:50 on 26 December): 42 km of it, from the laser survey, with its streets from Ordnance Survey's open map. Out of Fenchurch Street the street lies 5 to 8 m below the viaduct. No houses stand on it yet; they are being built now.",
   "The game can draw a picture in the cloud without a graphics card (22:43 on 26 December). It takes 8 to 12 minutes for one, so nobody can drive that way, but it is the game's own picture, with its light, sky and materials. Beside one that a real graphics card drew, of the marsh at Benfleet, everything stands in its place; ours is a little cooler in colour. So faults of look can now be found before the Mac sees the line.",
