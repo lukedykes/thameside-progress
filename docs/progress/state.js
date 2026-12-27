@@ -2,10 +2,10 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-27 04:35",
- "headline": "In the cloud: the whole line from Fenchurch Street to Pitsea stands (04:20 on 27 December): ground, viaduct, rails, wires, signals, houses, trees, London's skyline, and every station, seven of them in a first plain version. Until about 05:15 helpers make those stations better and put right what others found. Then everything is built once more, tested, saved and sent to GitHub by 07:00, so that the Mac can fetch it and go on. The version of 01:44 on 26 December is there to drive on the Mac.",
- "signal": "proceed",
- "signal_text": "Working in the cloud on the line to London. Nothing is waiting for you there. The first stretch still waits for the word \"resume\", typed to Claude Code on the Mac.",
+ "updated": "2026-12-27 06:25",
+ "headline": "The whole line from Fenchurch Street to Pitsea is built and at GitHub (06:25 on 27 December), and all work in the cloud has stopped, as you asked. Every station stands, with the viaduct, rails, wires, signals, houses, trees and London's skyline between them. Next, on this Mac: say \"sync\" to Claude Code. It fetches the finished scenery and makes the copy that you drive. Nobody has seen London on a graphics chip yet, so the first look there comes before anything else.",
+ "signal": "danger",
+ "signal_text": "At red: nothing is being built, and everything is saved. London waits for the word \"sync\", typed to Claude Code on this Mac; the first stretch then waits for the word \"resume\".",
  "phase": 1,
  "phases": [
   {
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations and Pitsea. In the cloud, 27 December (04:20): everything beside the line stands the whole way, from the viaduct's bricks to the trees. Fenchurch Street, Pitsea and the thirteen stations of the District line and the Docklands railway beside us are built from their plans and photographs; Limehouse, West Ham, Barking, Upminster, West Horndon, Laindon and Basildon stand in a first version, by measured sizes. Not yet seen on a graphics chip"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations and Pitsea. In the cloud, 27 December (06:25): everything stands the whole way, from the viaduct's bricks to the trees, with all nine stations and the thirteen of the District line and the Docklands railway beside us. It travels to the Mac as finished files. Not begun: depots, the other railways' trains, most of London's own sounds. Not yet seen on a graphics chip"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -324,10 +324,11 @@ window.__STATE = {
   ]
  },
  "waiting_on_you": [
+  "London is ready to come over: say \"sync\" to Claude Code on this Mac. It is 1.1 GB, and 5.3 GB have to be free while it comes in (8.9 GB were, at 11:50 on 26 December). When it is done, double-click Drive London.command in the project folder.",
+  "Four questions about London, whenever you like. Have you a photograph from the driver's seat at Fenchurch Street platform 1? Have you one of Pitsea's footbridge of 2011? Do people use the London ends of the platforms at Upney, Elm Park and Upminster Bridge? And coming from London, just before West Ham, something 5 m wide and 1.1 m high lies between our two tracks: what is it?",
   "When you start another cloud session and it asks for a branch, choose phase-1: that is the newest copy of the project. The one called main is an old copy; the first session began there and had to move.",
   "To bring work back from the cloud, or send the Mac's there, say \"sync\" to Claude Code on this Mac.",
   "What did you mean by \"the signals should be 2 red (one green)\"? Where three stand side by side, at Leigh-on-Sea, Southend Central and Shoeburyness, one already shows green and the other two red (looked at 23:35). If you meant something else, say where you were.",
-  "Room for London: built in the cloud it needs no room here at first, but the finished scenery has to fit on this Mac before you can drive it, perhaps 2 to 4 GB. The Mac has 8.9 GB free (11:50 on 26 December). An external drive, or some clearing out of your own, would still help.",
   "One small question, whenever you like: may 1.3 GB of step-by-step records of our own helper agents of 24 December be deleted from Claude Code's folder on this Mac? What they found is in the project's notes, and your conversation of that day stays. It would give the disk some air.",
   "Something to look at: twelve pictures of the end of this night, in the folder data/work/pictures/26 December, 2am.",
   "Something to listen to, whenever you like: double-click index.html in the folder audio/listen. It plays the same ninety seconds in the cab three times, with three guesses at a 357's motors. Tell me A, B or C, and what is wrong with it. Headphones, please.",
@@ -341,14 +342,17 @@ window.__STATE = {
   ]
  ],
  "found": [
-  "All the stations to London stand (04:03 on 27 December). Fenchurch Street has its roof, its slats and its offices above the tracks; Pitsea its four platforms and its new footbridge. The seven between them, from Limehouse to Basildon, were made in one hour from the measurements in our notes: platforms, roofs, bridges and main buildings have their real sizes, but their looks are still plain.",
-  "Houses and streets stand along the whole line to London (03:55 on 27 December): 28,488 buildings from Ordnance Survey's open map, as high and as steep-roofed as the laser saw them, and 6,668 parked cars where the laser saw cars. Which bricks, windows and doors a house has is our guess for all but 40 of them.",
+  "The game drove itself over the finished line to London, both ways (05:41 on 27 December), with everything beside it in place. From Fenchurch Street to Basildon every stop was within 60 cm of its mark; back up, the worst was 1.2 m, at West Ham. Some 29,000 pieces of scenery came and went on each run, and none was missing. The slowest took 16 thousandths of a second to put in place; it was 56 the evening before.",
+  "The line you can already drive came out of the same program exactly as before (05:32 on 27 December): 47,275 files, none different. 1,671 of the project's tests pass in the cloud.",
+  "The train sounds shut in where London's line runs in a cutting (05:52 on 27 December), worked out from the laser survey every 20 m, as on the first stretch. The longest cutting is before Laindon, for more than a kilometre.",
+  "All the stations to London stand (04:03 on 27 December). Fenchurch Street has its roof, its slats and its offices above the tracks; Pitsea its four platforms and its new footbridge. At the seven between them, from Limehouse to Basildon, platforms, roofs, bridges and main buildings have their real sizes; what they look like is partly our guess, and wants photographs beside it.",
+  "Houses and streets stand along the whole line to London (03:55 on 27 December): 28,486 buildings from Ordnance Survey's open map, as high and as steep-roofed as the laser saw them, and 6,668 parked cars where the laser saw cars. Which bricks, windows and doors a house has is our guess for all but 40 of them.",
   "430,728 trees and bushes grow beside the line to London (03:58 on 27 December), each where the laser survey saw one and as high as it was. Which kind it is goes by a rule for each neighbourhood.",
   "London's skyline stands (02:46 on 27 December): the City with the Shard and the Walkie-Talkie, Canary Wharf and Stratford. Place and height of everything that stood in December 2020 come from the laser survey; five towers finished since have their published heights, and the outline of most of them is partly a guess. It is one light piece that is always there, so the towers show long before you reach them.",
   "At Shadwell the East London line lies open in a cutting 14 m deep beside our viaduct. Our program had filled it up to the street; a second agent saw it on the laser survey, and it is open again (02:58 on 27 December).",
   "The overhead wires to London are up (23:16 on 26 December): 1,688 masts, arms and lattice portals over the tracks that have wires, and none over the District's or the Docklands railway's, which have none. Which kind stands where comes from photographs and the laser survey as far as they show it; the rest goes by rule and is marked as assumed.",
   "The ground beside the line to London is in (22:50 on 26 December): 42 km of it, from the laser survey, with its streets from Ordnance Survey's open map. Out of Fenchurch Street the street lies 5 to 8 m below the viaduct. No houses stand on it yet; they are being built now.",
-  "The game can draw a picture in the cloud without a graphics card (22:43 on 26 December). It takes 8 to 12 minutes for one, so nobody can drive that way, but it is the game's own picture, with its light, sky and materials. Beside one that a real graphics card drew, of the marsh at Benfleet, everything stands in its place; ours is a little cooler in colour. So faults of look can now be found before the Mac sees the line.",
+  "The game can draw a picture in the cloud without a graphics card (22:43 on 26 December). It takes some minutes for one, so nobody can drive that way, but it is the game's own picture, with its light, sky and materials. By the morning it had drawn eight places between Fenchurch Street and Pitsea, by day; with lamps lit it breaks off, also on the stretch that this Mac draws at night without trouble. Beside one that a real graphics card drew, of the marsh at Benfleet, everything stands in its place; ours is a little cooler in colour. So faults of look can now be found before the Mac sees the line.",
   "The District line's two tracks at East Ham had slid up to 1.35 m too near to ours, for 250 m, and every test had passed (found by a second agent on 26 December, mended at 23:17). The program had trusted one laser picture out of four that was sure of a ditch. Now each picture has one vote, and a second program asks the laser again whether every track lies where we put it.",
   "The cloud's machine is ready for the line to London (16:00 on 26 December). Blender, Godot and the laser survey are in place there in under a minute, and 1,229 of the project's tests pass there. Most of the rest want files that were left aside to keep the downloads small, or that stay on the Mac. It has no graphics card, so nothing built there counts as looked at until the Mac has drawn it.",
   "The game drove itself over the whole line to London, both ways (22:01 on 26 December). The 2B20 ran from Fenchurch Street platform 1 to Basildon and an evening train came back up, each with eight stops in 34 minutes. Down, every stop was within 60 cm of its mark; up, the worst was 1.2 m, at West Ham. No faults, and no piece of scenery took longer than 56 thousandths of a second to put in place. That was with rails, stone and sleepers only, and without a picture: nobody has seen it on a graphics chip yet.",
