@@ -2,10 +2,10 @@
 window.__STATE = {
  "title": "Thameside",
  "started": "24 December 2026",
- "updated": "2026-12-27 16:37",
- "headline": "The line to London is ready to come over to your Mac (16:40 on 27 December). A real graphics card has drawn it from end to end, all but Pitsea's platforms, and most of what looked wrong has been put right: light under the stations' roofs, cuttings, houses, wires, the track ahead of you. New since this morning: a map behind Escape, live departure boards that tell of your own delay, District and Docklands trains beside you, East Ham's depot, and street lamps by night. Nobody has opened it on a Mac yet.",
+ "updated": "2026-12-29 17:06",
+ "headline": "Tonight's work is at GitHub, ready for a session in the cloud to go on with (17:06 on 29 December). The two lines are being made into one drive, Fenchurch Street to Shoeburyness: the joined line itself is made, 63.6 km and 17 stations, and the rails meet at Pitsea exactly. The game's side of it is written and has not been run yet, so you cannot drive it through. Your own copy of the game is still the one of 27 December: both lines, each by itself.",
  "signal": "caution",
- "signal_text": "Waiting for you: type \"sync\" to Claude Code on this Mac, then double-click Drive London.command when it says your copy is ready. The work in the cloud has stopped, as you asked.",
+ "signal_text": "Waiting for you: start your cloud session and choose the branch phase-1 when it asks. And plug the Mac in: it was at 11% at 17:00.",
  "phase": 1,
  "phases": [
   {
@@ -123,7 +123,7 @@ window.__STATE = {
   {
    "name": "On to London: Fenchurch Street to Pitsea",
    "state": "now",
-   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations and Pitsea. In the cloud, 27 December (06:25): everything stands the whole way, from the viaduct's bricks to the trees, with all nine stations and the thirteen of the District line and the Docklands railway beside us. It travels to the Mac as finished files. The District and Docklands trains run beside you (14:56), the depot at East Ham stands (14:59), and London has sounds of its own beside the line (14:59). A graphics card has drawn it by day and with the lamps lit, and most of what it showed is put right (16:17 on 27 December). Packed for the Mac at 16:08. Next: its first drive there"
+   "note": "The course of every track is worked out on the laser survey, from the buffers at Fenchurch Street to Pitsea (01:31): 128 tracks, eight stations and Pitsea. In the cloud, 27 December (06:25): everything stands the whole way, from the viaduct's bricks to the trees, with all nine stations and the thirteen of the District line and the Docklands railway beside us. It travels to the Mac as finished files. The District and Docklands trains run beside you (14:56), the depot at East Ham stands (14:59), and London has sounds of its own beside the line (14:59). A graphics card has drawn it by day and with the lamps lit, and most of what it showed is put right (16:17 on 27 December). Packed for the Mac at 16:08, and on the Mac since 16:43 that day. Begun on 29 December: joining it to the first stretch, one drive from Fenchurch Street to Shoeburyness. The joined line is made (16:59); the game's side is written and not yet run, and goes on in the cloud"
   }
  ],
  "gate": "The track goes on to Fenchurch Street, at your word of 23:08. But the look of the first stretch is not copied to the rest until you have judged it finished.",
@@ -324,7 +324,9 @@ window.__STATE = {
   ]
  },
  "waiting_on_you": [
-  "London is ready to come over (16:40 on 27 December): say \"sync\" to Claude Code on this Mac, then let it follow the box at the top of docs/build/RESUME.md. The box also says how London gets its real timetable, which only this Mac holds: until then no other c2c train runs there, and the departure boards know only the trains you can drive yourself.",
+  "To go on in the cloud (17:06 on 29 December): start a Claude Code session there and choose the branch phase-1 when it asks. Tell it to carry on joining the two lines; the page it needs is docs/build/whole.md. When it has finished, say \"sync\" to Claude Code on this Mac to bring its work back and see it.",
+  "What sounds wrong to you in the train? You asked for the sound to be improved (29 December), and nothing has been done yet. A few words on what is off would help most, and a recording made on your phone inside a real 357 even more.",
+  "London's real timetable is still to be made on this Mac (one of nine commands done, 29 December): until then no other c2c train runs on the line to London, and the departure boards there know only the trains you can drive yourself.",
   "Four questions about London, whenever you like. Have you a photograph from the driver's seat at Fenchurch Street platform 1? Have you one of Pitsea's footbridge of 2011? Do people use the London ends of the platforms at Upney, Elm Park and Upminster Bridge? And coming from London, just before West Ham, something 5 m wide and 1.1 m high lies between our two tracks: what is it?",
   "When you start another cloud session and it asks for a branch, choose phase-1: that is the newest copy of the project. The one called main is an old copy; the first session began there and had to move.",
   "To bring work back from the cloud, or send the Mac's there, say \"sync\" to Claude Code on this Mac.",
@@ -342,6 +344,8 @@ window.__STATE = {
   ]
  ],
  "found": [
+  "The two lines meet at Pitsea with no difference at all (16:59 on 29 December): the Down and Up Main of the line to London end where those of the first stretch begin, to the millimetre in place and height, and in direction, gradient, bend and lean. So the joined line needed nothing invented. What needs care is the scenery: for five kilometres round Pitsea both lines have their own ground, houses and trees.",
+  "The tests do not all pass on this Mac since London came over (16:34 on 29 December). Seven build tests fail, four of them already known from the cloud, and because of that the game's own tests and the sound's did not run at all. Nothing is mended yet. The copy you drive was tested before it was made on 27 December and is not touched.",
   "The first live departure board hangs at Fenchurch Street platform 4 (15:39 on 27 December): \"1st 22:04 Shoebury, Plat 4, On time\", with the clock below, in orange dots as on the real ones. Still to be tried: that the boards ahead tell of your own delay, and that they can be read from the cab.",
   "The map shows the c2c line, the District, the Docklands railway and the lines by Tilbury over real rivers, parks, towns and streets (15:46 on 27 December). Point at a train to see where it is going and how fast, or at a station for its next trains; from there you can start a drive again. The other c2c trains on it are made up until your own Mac adds the real timetable.",
   "Trains of the District and of the Docklands railway run beside you on the line to London (14:56 on 27 December), made from their published sizes. How many District trains come in an hour is a known figure; the minutes they come at are our own rule, not a real day's. The Docklands trains keep beside us as far as Limehouse.",
